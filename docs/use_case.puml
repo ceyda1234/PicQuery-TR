@@ -13,7 +13,7 @@ rectangle "PicQuery-TR (Android)" {
   usecase "Çince sorguyu\nİngilizceye çevir" as UC_ZhTr
   usecase "Benzer görselle ara" as UC_Image
   usecase "Aramayı albüm / tarihe\ngöre sınırla" as UC_Scope
-  usecase "Ayarlar: \"Türkçe sorgular\"\naç / kapat" as UC_Setting
+  usecase "Ayarlar: «Türkçe sorgular»\naç / kapat" as UC_Setting
 }
 
 User --> UC_Index

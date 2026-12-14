@@ -1,6 +1,7 @@
 @startuml component
 title PicQuery-TR - Bileşen Diyagramı
 skinparam componentStyle rectangle
+left to right direction
 
 package "Flutter UI (lib/src)" {
   [SearchPage /\nSearchResultsPage] as Pages
