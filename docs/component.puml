@@ -31,7 +31,7 @@ package "assets/models" {
 }
 
 database "picquery_v2.db\n(sqlite3 + sqlite_vector)" as Sqlite
-node "flutter_onnxruntime\n(NNAPI / CPU)" as OrtRt
+node "flutter_onnxruntime\n(CPU)" as OrtRt
 
 Pages --> SearchMgr
 Settings --> SearchMgr
