@@ -1,0 +1,288 @@
+{
+ "reference": "transformers MarianTokenizer (Helsinki-NLP/opus-mt-tr-en), add_special_tokens=False / decode skip_special_tokens=True",
+ "encode": [
+  {
+   "text": "köpek",
+   "source_ids": [
+    2746
+   ]
+  },
+  {
+   "text": "kedi",
+   "source_ids": [
+    4728
+   ]
+  },
+  {
+   "text": "deniz",
+   "source_ids": [
+    4068
+   ]
+  },
+  {
+   "text": "araba",
+   "source_ids": [
+    1578
+   ]
+  },
+  {
+   "text": "çiçek",
+   "source_ids": [
+    7189
+   ]
+  },
+  {
+   "text": "ağaç",
+   "source_ids": [
+    7324
+   ]
+  },
+  {
+   "text": "dağ",
+   "source_ids": [
+    7133
+   ]
+  },
+  {
+   "text": "göl",
+   "source_ids": [
+    20819
+   ]
+  },
+  {
+   "text": "kar yağışı",
+   "source_ids": [
+    3237,
+    51305
+   ]
+  },
+  {
+   "text": "gün batımı",
+   "source_ids": [
+    351,
+    34391
+   ]
+  },
+  {
+   "text": "kumsalda koşan köpek",
+   "source_ids": [
+    27669,
+    127,
+    14068,
+    2746
+   ]
+  },
+  {
+   "text": "kırmızı bir araba",
+   "source_ids": [
+    4244,
+    14,
+    1578
+   ]
+  },
+  {
+   "text": "masanın üstündeki kedi",
+   "source_ids": [
+    4528,
+    164,
+    19040,
+    4728
+   ]
+  },
+  {
+   "text": "İstanbul'da bir köprü",
+   "source_ids": [
+    11092,
+    4,
+    127,
+    14,
+    12928
+   ]
+  },
+  {
+   "text": "ışıklı şehir manzarası",
+   "source_ids": [
+    3435,
+    338,
+    2874,
+    38151
+   ]
+  },
+  {
+   "text": "Doğum günü pastası",
+   "source_ids": [
+    6503,
+    1116,
+    6283,
+    366
+   ]
+  },
+  {
+   "text": "bisiklete binen çocuk",
+   "source_ids": [
+    9864,
+    56,
+    1170,
+    400,
+    760
+   ]
+  },
+  {
+   "text": "yeşil çayır ve mavi gökyüzü",
+   "source_ids": [
+    5497,
+    33029,
+    25,
+    5247,
+    26918
+   ]
+  },
+  {
+   "text": "ŞEMSİYE",
+   "source_ids": [
+    7579,
+    15596,
+    363,
+    46127
+   ]
+  },
+  {
+   "text": "öğrenciler sınıfta",
+   "source_ids": [
+    14784,
+    8293
+   ]
+  },
+  {
+   "text": "çay bardağı",
+   "source_ids": [
+    5223,
+    23990
+   ]
+  },
+  {
+   "text": "  iki  boşluk ",
+   "source_ids": [
+    347,
+    11828
+   ]
+  },
+  {
+   "text": "3 kişi ve 2 köpek",
+   "source_ids": [
+    735,
+    729,
+    25,
+    756,
+    2746
+   ]
+  },
+  {
+   "text": "Ünlü saat kulesi",
+   "source_ids": [
+    18514,
+    784,
+    28431
+   ]
+  },
+  {
+   "text": "ğüşiöç ĞÜŞİÖÇ",
+   "source_ids": [
+    125,
+    13721,
+    5862,
+    1845,
+    973,
+    125,
+    16817,
+    5023,
+    3737,
+    2123,
+    6132,
+    4271
+   ]
+  }
+ ],
+ "decode": [
+  {
+   "ids": [
+    11678
+   ],
+   "decoded": "Dog"
+  },
+  {
+   "ids": [
+    3723
+   ],
+   "decoded": "cat"
+  },
+  {
+   "ids": [
+    2726
+   ],
+   "decoded": "sea"
+  },
+  {
+   "ids": [
+    533
+   ],
+   "decoded": "car"
+  },
+  {
+   "ids": [
+    10875
+   ],
+   "decoded": "flower"
+  },
+  {
+   "ids": [
+    22084
+   ],
+   "decoded": "Tree"
+  },
+  {
+   "ids": [
+    6385
+   ],
+   "decoded": "mountain"
+  },
+  {
+   "ids": [
+    8575
+   ],
+   "decoded": "Lake"
+  },
+  {
+   "ids": [
+    6625,
+    28995
+   ],
+   "decoded": "snowfall"
+  },
+  {
+   "ids": [
+    23528
+   ],
+   "decoded": "sunset"
+  },
+  {
+   "ids": [
+    146,
+    1564,
+    1586,
+    30,
+    9,
+    5792
+   ],
+   "decoded": "A dog running on the beach"
+  },
+  {
+   "ids": [
+    146,
+    2189,
+    533
+   ],
+   "decoded": "A red car"
+  }
+ ]
+}

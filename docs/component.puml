@@ -1,0 +1,59 @@
+@startuml component
+title PicQuery-TR - Bileşen Diyagramı
+skinparam componentStyle rectangle
+
+package "Flutter UI (lib/src)" {
+  [SearchPage /\nSearchResultsPage] as Pages
+  [SettingsPage] as Settings
+  [SearchManager\n(turkishQueries)] as SearchMgr
+  [IndexingManager] as IndexMgr
+  [SettingsStore (Hive)] as Store
+  [models_config /\nasset_extractor] as Config
+}
+
+package "Dart Engine (lib/src/engine)" {
+  [api.dart (facade)] as Api
+  [query_language.dart] as Lang
+  [translator.dart\nTranslator.instance (zho-eng)\nTranslator.turkish (tur-eng)] as Translator
+  [sp_tokenizer.dart\n(SentencePiece Unigram)] as SpTok
+  [clip_tokenizer.dart\n(CLIP BPE)] as ClipTok
+  [image_preprocess.dart] as Pre
+  [indexer.dart] as Indexer
+  [ort_engine.dart\n(ONNX oturumları)] as Ort
+  [db.dart] as Db
+}
+
+package "assets/models" {
+  artifact "mobileclip2_s0_visual.onnx\nmobileclip2_s0_text.onnx" as Clip
+  artifact "mt_zho-eng.fp32.quantized.onnx\nsource/target_tokenizer.json" as ZhModel
+  artifact "mt_tur-eng.fp32.quantized.onnx\ntr_source/tr_target_tokenizer.json" as TrModel
+}
+
+database "picquery_v2.db\n(sqlite3 + sqlite_vector)" as Sqlite
+node "flutter_onnxruntime\n(NNAPI / CPU)" as OrtRt
+
+Pages --> SearchMgr
+Settings --> SearchMgr
+SearchMgr --> Store
+Pages --> Api
+IndexMgr --> Api
+Config --> Api
+
+Api --> Lang
+Api --> Translator
+Api --> Indexer
+Api --> Ort
+Api --> Db
+Translator --> SpTok
+Translator --> Ort
+Indexer --> Pre
+Indexer --> Ort
+Indexer --> Db
+Ort --> ClipTok
+Ort --> OrtRt
+Db --> Sqlite
+
+Config ..> Clip : kopyalar
+Config ..> ZhModel : kopyalar
+Config ..> TrModel : kopyalar
+@enduml

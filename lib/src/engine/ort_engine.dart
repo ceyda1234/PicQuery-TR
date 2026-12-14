@@ -85,6 +85,9 @@ List<OrtProvider> _preferredProviders(Set<OrtProvider> available) {
   return picked.isEmpty ? [OrtProvider.CPU] : picked;
 }
 
+/// Language pair of the original bundled translation model (Chinese→English).
+const String defaultTranslationPair = 'zho-eng';
+
 /// Manages ONNX sessions for the CLIP models and the translation model.
 class OrtEngine {
   OrtEngine._();
@@ -92,14 +95,19 @@ class OrtEngine {
 
   OrtSession? _visualSession;
   OrtSession? _textSession;
-  OrtSession? _translationSession;
+
+  /// Translation sessions keyed by language pair (e.g. 'zho-eng', 'tur-eng').
+  final Map<String, OrtSession> _translationSessions = {};
   OrtValue? _reusableAndroidVisualInput;
   Future<void> _visualInputTail = Future.value();
   List<OrtProvider> _activeProviders = const [];
   List<OrtProvider> _textProviders = const [];
 
   bool get clipLoaded => _visualSession != null && _textSession != null;
-  bool get translationLoaded => _translationSession != null;
+  bool get translationLoaded => isTranslationLoaded(defaultTranslationPair);
+
+  bool isTranslationLoaded(String pair) =>
+      _translationSessions.containsKey(pair);
 
   List<OrtProvider> get activeProviders => _activeProviders;
 
@@ -224,8 +232,9 @@ class OrtEngine {
   Future<void> loadTranslationModel({
     required String modelPath,
     required bool force,
+    String pair = defaultTranslationPair,
   }) async {
-    if (translationLoaded && !force) return;
+    if (isTranslationLoaded(pair) && !force) return;
 
     if (!await File(modelPath).exists()) {
       throw Exception('Translation model not found: $modelPath');
@@ -241,7 +250,8 @@ class OrtEngine {
       throw Exception('Failed to load translation model.');
     }
 
-    _translationSession = session;
+    await _translationSessions[pair]?.close();
+    _translationSessions[pair] = session;
     _log.info('Translation model loaded successfully.');
   }
 
@@ -386,8 +396,9 @@ class OrtEngine {
     required List<int> inputIds,
     required List<int> attentionMask,
     required List<int> decoderInputIds,
+    String pair = defaultTranslationPair,
   }) async {
-    final session = _translationSession;
+    final session = _translationSessions[pair];
     if (session == null) {
       throw StateError(
         'Translation model not initialized. Call loadTranslationModel() first.',

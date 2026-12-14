@@ -1,5 +1,6 @@
-// MarianMT Chinese→English translation.
-// Autoregressive greedy decoding: DECODER_START=32000, EOS=0, ≤255 steps,
+// MarianMT X→English translation (Chinese→English and Turkish→English).
+// Autoregressive greedy decoding: DECODER_START=pad id of the model
+// (32000 zho-eng, 62388 tur-eng), EOS=0, ≤255 steps,
 // argmax over the last position's logits each step.
 
 import 'dart:io' show File;
@@ -12,20 +13,42 @@ final _log = Logger('engine.translator');
 
 const int eosTokenId = 0;
 const int decoderStartTokenId = 32000;
+
+/// opus-mt-tr-en: decoder_start_token_id = pad_token_id = 62388.
+const int turkishDecoderStartTokenId = 62388;
 const int maxPositionEmbeddings = 256;
 const int maxDecoderSteps = maxPositionEmbeddings - 1;
 
-/// Manages the translation model session and the source/target SentencePiece
-/// tokenizers.
+/// SentencePiece-style input cleanup (strip + collapse whitespace), as the
+/// Marian SentencePiece models do before segmentation.
+String normalizeTranslationInput(String text) =>
+    text.trim().replaceAll(RegExp(r'\s+'), ' ');
+
+/// Manages one translation model session (one language pair) and its
+/// source/target SentencePiece tokenizers.
 class Translator {
-  Translator._();
-  static final Translator instance = Translator._();
+  Translator._(this.pair, this.decoderStartId);
+
+  /// Chinese→English (original bundled model).
+  static final Translator instance = Translator._(
+    defaultTranslationPair,
+    decoderStartTokenId,
+  );
+
+  /// Turkish→English (Helsinki-NLP/opus-mt-tr-en).
+  static final Translator turkish = Translator._(
+    'tur-eng',
+    turkishDecoderStartTokenId,
+  );
+
+  final String pair;
+  final int decoderStartId;
 
   SpTokenizer? _sourceTokenizer;
   SpTokenizer? _targetTokenizer;
 
   bool get isLoaded =>
-      OrtEngine.instance.translationLoaded &&
+      OrtEngine.instance.isTranslationLoaded(pair) &&
       _sourceTokenizer != null &&
       _targetTokenizer != null;
 
@@ -57,13 +80,14 @@ class Translator {
     await OrtEngine.instance.loadTranslationModel(
       modelPath: modelPath,
       force: force,
+      pair: pair,
     );
 
     _sourceTokenizer = source;
     _targetTokenizer = target;
   }
 
-  /// Translate a Chinese sentence to English via greedy decoding.
+  /// Translate a source-language sentence to English via greedy decoding.
   Future<String> translate(String sentence) async {
     final source = _sourceTokenizer;
     final target = _targetTokenizer;
@@ -73,6 +97,7 @@ class Translator {
       );
     }
 
+    sentence = normalizeTranslationInput(sentence);
     if (sentence.isEmpty) {
       return '';
     }
@@ -93,13 +118,14 @@ class Translator {
     final attentionMask = List<int>.filled(srcLen, 1);
 
     // 3. Autoregressive greedy decoding.
-    final decoderInputIds = <int>[decoderStartTokenId];
+    final decoderInputIds = <int>[decoderStartId];
     for (var step = 0; step < maxDecoderSteps; step++) {
       final decLen = decoderInputIds.length;
       final logits = await OrtEngine.instance.runTranslationStep(
         inputIds: inputIds,
         attentionMask: attentionMask,
         decoderInputIds: decoderInputIds,
+        pair: pair,
       );
 
       // logits flat length = decLen * vocabSize; take the last position's

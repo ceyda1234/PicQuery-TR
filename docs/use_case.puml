@@ -1,0 +1,29 @@
+@startuml use_case
+title PicQuery-TR - Kullanım Durumları
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Kullanıcı" as User
+
+rectangle "PicQuery-TR (Android)" {
+  usecase "Albüm seç ve indeksle" as UC_Index
+  usecase "İndeksi güncelle\n(artımlı)" as UC_Update
+  usecase "Metinle ara" as UC_Text
+  usecase "Türkçe sorguyu\nİngilizceye çevir" as UC_TrTr
+  usecase "Çince sorguyu\nİngilizceye çevir" as UC_ZhTr
+  usecase "Benzer görselle ara" as UC_Image
+  usecase "Aramayı albüm / tarihe\ngöre sınırla" as UC_Scope
+  usecase "Ayarlar: \"Türkçe sorgular\"\naç / kapat" as UC_Setting
+}
+
+User --> UC_Index
+User --> UC_Update
+User --> UC_Text
+User --> UC_Image
+User --> UC_Setting
+
+UC_Text ..> UC_Scope : <<include>>
+UC_Image ..> UC_Scope : <<include>>
+UC_TrTr ..> UC_Text : <<extend>>\n[ç,ğ,ı,ö,ş,ü içeriyor\nveya ayar açık]
+UC_ZhTr ..> UC_Text : <<extend>>\n[Çince karakter]
+@enduml

@@ -27,6 +27,7 @@ class SettingsPage extends WatchingWidget {
     final themeMode = watchValue((ThemeManager m) => m.themeMode);
     final appLocale = watchValue((LocaleManager m) => m.selection);
     final resultLimit = watchValue((SearchManager m) => m.resultLimit);
+    final turkishQueries = watchValue((SearchManager m) => m.turkishQueries);
     final autoUpdateIndexOnStartup = watchValue(
       (IndexingManager m) => m.autoUpdateIndexOnStartup,
     );
@@ -110,6 +111,13 @@ class SettingsPage extends WatchingWidget {
                   title: Text(context.l10n.autoUpdateOnStartup),
                   value: autoUpdateIndexOnStartup,
                   onChanged: indexingManager.setAutoUpdateIndexOnStartup,
+                ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.translate),
+                  title: Text(context.l10n.turkishQueries),
+                  subtitle: Text(context.l10n.turkishQueriesDescription),
+                  value: turkishQueries,
+                  onChanged: searchManager.setTurkishQueries,
                 ),
                 _ReloadModelTile(),
               ],

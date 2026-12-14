@@ -676,4 +676,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String indexingWarningsMore(String names) {
     return '$names, etc.';
   }
+
+  @override
+  String get turkishQueries => 'Turkish queries';
+
+  @override
+  String get turkishQueriesDescription =>
+      'Translate Latin-script queries from Turkish to English (e.g. \"kedi\" → \"cat\"). Queries with ç, ğ, ı, ö, ş, ü are always treated as Turkish.';
 }

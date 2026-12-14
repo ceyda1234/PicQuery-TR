@@ -26,15 +26,18 @@ void main() {
         final progress = <int>[];
         final modelDirectory = await extractTranslationModelAssets(
           onProgress: (completed, total) {
-            expect(total, 3);
+            expect(total, 6);
             progress.add(completed);
           },
         );
-        expect(progress, [0, 1, 2, 3]);
+        expect(progress, [0, 1, 2, 3, 4, 5, 6]);
         const files = [
           kTranslationModelPath,
           kSourceSpModelPath,
           kTargetSpModelPath,
+          kTrTranslationModelPath,
+          kTrSourceSpModelPath,
+          kTrTargetSpModelPath,
         ];
         final cachedTime = DateTime(2020);
         for (final name in files) {

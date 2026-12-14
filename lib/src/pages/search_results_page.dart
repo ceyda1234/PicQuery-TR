@@ -60,8 +60,6 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
     super.dispose();
   }
 
-  bool _containsChinese(String text) => RegExp(r'[一-鿿]').hasMatch(text);
-
   Future<void> _searchByText() async {
     final query = _queryController.text.trim();
     if (query.isEmpty || _searching) return;
@@ -69,10 +67,17 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
     setState(() => _searching = true);
     try {
       var searchQuery = query;
-      if (_containsChinese(query)) {
+      if (detectQueryLanguage(
+            query,
+            assumeTurkish: searchManager.turkishQueries.value,
+          ) !=
+          QueryLanguage.english) {
         try {
           final startTime = DateTime.now();
-          searchQuery = await translateZhToEn(sentence: query);
+          searchQuery = await translateQueryToEnglish(
+            query: query,
+            assumeTurkish: searchManager.turkishQueries.value,
+          );
           final costTime = DateTime.now().difference(startTime).inMilliseconds;
           _log.info('Translation completed in $costTime ms.');
         } catch (error, stackTrace) {

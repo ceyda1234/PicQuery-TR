@@ -112,5 +112,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "turkishQueries": "土耳其語查詢",
+  "turkishQueriesDescription": "將拉丁字母查詢視為土耳其語並翻譯為英語。包含 ç、ğ、ı、ö、ş、ü 的查詢始終按土耳其語處理。"
 }

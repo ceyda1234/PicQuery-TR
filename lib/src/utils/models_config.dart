@@ -11,6 +11,11 @@ const kTranslationModelPath = 'mt_zho-eng.fp32.quantized.onnx';
 const kSourceSpModelPath = 'source_tokenizer.json';
 const kTargetSpModelPath = 'target_tokenizer.json';
 
+// Turkish→English (Helsinki-NLP/opus-mt-tr-en, see ci/export_tr_translation_model.py).
+const kTrTranslationModelPath = 'mt_tur-eng.fp32.quantized.onnx';
+const kTrSourceSpModelPath = 'tr_source_tokenizer.json';
+const kTrTargetSpModelPath = 'tr_target_tokenizer.json';
+
 typedef ModelAssetProgress = void Function(int completed, int total);
 
 Future<void> initClipModels({
@@ -49,6 +54,12 @@ Future<void> initTranslationModel({
     modelPath: modelPath,
     sourceSpPath: sourceSpPath,
     targetSpPath: targetSpPath,
+    force: force,
+  );
+  await loadTurkishTranslationModel(
+    modelPath: '$modelsDir/$kTrTranslationModelPath',
+    sourceSpPath: '$modelsDir/$kTrSourceSpModelPath',
+    targetSpPath: '$modelsDir/$kTrTargetSpModelPath',
     force: force,
   );
 }

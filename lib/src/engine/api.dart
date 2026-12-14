@@ -7,9 +7,11 @@ import 'package:picquery_app/src/engine/db.dart';
 import 'package:picquery_app/src/engine/indexer.dart' as indexer;
 import 'package:picquery_app/src/engine/models.dart';
 import 'package:picquery_app/src/engine/ort_engine.dart';
+import 'package:picquery_app/src/engine/query_language.dart';
 import 'package:picquery_app/src/engine/translator.dart';
 
 export 'models.dart';
+export 'query_language.dart';
 
 /// The indexed album's path and display name for a photo, including history.
 Future<(String, String?)?> getImageAlbum({required String filePath}) async {
@@ -145,6 +147,40 @@ Future<void> loadTranslationModel({
 /// not initialized.
 Future<String> translateZhToEn({required String sentence}) =>
     Translator.instance.translate(sentence);
+
+/// Load the MarianMT Turkish→English model (opus-mt-tr-en) and its
+/// SentencePiece tokenizers.
+Future<void> loadTurkishTranslationModel({
+  required String modelPath,
+  required String sourceSpPath,
+  required String targetSpPath,
+  required bool force,
+}) => Translator.turkish.load(
+  modelPath: modelPath,
+  sourceSpPath: sourceSpPath,
+  targetSpPath: targetSpPath,
+  force: force,
+);
+
+/// Translate a Turkish sentence to English using greedy decoding.
+Future<String> translateTrToEn({required String sentence}) =>
+    Translator.turkish.translate(sentence);
+
+/// Translate a search query to English when it is Chinese or Turkish (see
+/// [detectQueryLanguage]); English queries are returned unchanged.
+Future<String> translateQueryToEnglish({
+  required String query,
+  bool assumeTurkish = false,
+}) {
+  switch (detectQueryLanguage(query, assumeTurkish: assumeTurkish)) {
+    case QueryLanguage.chinese:
+      return translateZhToEn(sentence: query);
+    case QueryLanguage.turkish:
+      return translateTrToEn(sentence: query);
+    case QueryLanguage.english:
+      return Future.value(query);
+  }
+}
 
 /// Search indexed images by natural language text query.
 /// Returns up to [limit] results sorted by descending cosine similarity.

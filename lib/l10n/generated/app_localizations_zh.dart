@@ -649,6 +649,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String indexingWarningsMore(String names) {
     return '$names 等';
   }
+
+  @override
+  String get turkishQueries => '土耳其语查询';
+
+  @override
+  String get turkishQueriesDescription =>
+      '将拉丁字母查询视为土耳其语并翻译为英语。包含 ç、ğ、ı、ö、ş、ü 的查询始终按土耳其语处理。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1295,4 +1302,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String indexingWarningsMore(String names) {
     return '$names 等';
   }
+
+  @override
+  String get turkishQueries => '土耳其語查詢';
+
+  @override
+  String get turkishQueriesDescription =>
+      '將拉丁字母查詢視為土耳其語並翻譯為英語。包含 ç、ğ、ı、ö、ş、ü 的查詢始終按土耳其語處理。';
 }

@@ -1268,6 +1268,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{names}, etc.'**
   String indexingWarningsMore(String names);
+
+  /// No description provided for @turkishQueries.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkish queries'**
+  String get turkishQueries;
+
+  /// No description provided for @turkishQueriesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate Latin-script queries from Turkish to English (e.g. \"kedi\" → \"cat\"). Queries with ç, ğ, ı, ö, ş, ü are always treated as Turkish.'**
+  String get turkishQueriesDescription;
 }
 
 class _AppLocalizationsDelegate

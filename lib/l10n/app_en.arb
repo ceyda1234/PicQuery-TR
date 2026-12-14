@@ -246,5 +246,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "turkishQueries": "Turkish queries",
+  "turkishQueriesDescription": "Translate Latin-script queries from Turkish to English (e.g. \"kedi\" → \"cat\"). Queries with ç, ğ, ı, ö, ş, ü are always treated as Turkish."
 }

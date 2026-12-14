@@ -75,6 +75,9 @@ Future<String> extractTranslationModelAssets({
     'assets/models/$kTranslationModelPath',
     'assets/models/$kSourceSpModelPath',
     'assets/models/$kTargetSpModelPath',
+    'assets/models/$kTrTranslationModelPath',
+    'assets/models/$kTrSourceSpModelPath',
+    'assets/models/$kTrTargetSpModelPath',
   ];
 
   var completed = 0;

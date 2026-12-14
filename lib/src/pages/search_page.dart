@@ -47,16 +47,21 @@ class _SearchPageState extends State<SearchPage> {
     super.dispose();
   }
 
-  bool _containsChinese(String text) => RegExp(r'[一-鿿]').hasMatch(text);
-
   Future<void> _searchByText() async {
     final query = _queryController.text.trim();
     if (query.isEmpty) return;
     try {
       var searchQuery = query;
-      if (_containsChinese(query)) {
+      if (detectQueryLanguage(
+            query,
+            assumeTurkish: searchManager.turkishQueries.value,
+          ) !=
+          QueryLanguage.english) {
         try {
-          searchQuery = await translateZhToEn(sentence: query);
+          searchQuery = await translateQueryToEnglish(
+            query: query,
+            assumeTurkish: searchManager.turkishQueries.value,
+          );
         } catch (error, stackTrace) {
           _log.severe(
             'Translation failed; using the original query.',

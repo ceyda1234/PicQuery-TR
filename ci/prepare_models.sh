@@ -41,6 +41,9 @@ asset_names=(
   clip-vocab.json
   source_tokenizer.json
   target_tokenizer.json
+  mt_tur-eng.fp32.quantized.onnx
+  tr_source_tokenizer.json
+  tr_target_tokenizer.json
 )
 sources=()
 for name in "${asset_names[@]}"; do

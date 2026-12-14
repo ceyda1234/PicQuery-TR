@@ -14,6 +14,11 @@ class SearchManager {
 
   final selectedAlbumIds = ValueNotifier<Set<int>>({});
   final resultLimit = ValueNotifier<int>(_storedResultLimit());
+  final turkishQueries = ValueNotifier<bool>(
+    SettingsStore.getTurkishQueries(
+      defaultValue: PlatformDispatcher.instance.locale.languageCode == 'tr',
+    ),
+  );
   final timeRange = ValueNotifier<SearchTimeRange>(SearchTimeRange.anyTime);
   final isCustomScope = ValueNotifier<bool>(false);
   final recentSearches = ValueNotifier<List<String>>(
@@ -50,6 +55,11 @@ class SearchManager {
     if (!resultLimitOptions.contains(limit)) return;
     resultLimit.value = limit;
     SettingsStore.setSearchResultLimit(limit);
+  }
+
+  void setTurkishQueries(bool enabled) {
+    turkishQueries.value = enabled;
+    SettingsStore.setTurkishQueries(enabled);
   }
 
   static int _storedResultLimit() {

@@ -1,1 +1,2 @@
 assets/models/mt_zho-eng.fp32.quantized.onnx filter=lfs diff=lfs merge=lfs -text
+assets/models/mt_tur-eng.fp32.quantized.onnx filter=lfs diff=lfs merge=lfs -text
