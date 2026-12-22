@@ -8,7 +8,7 @@ PicQuery'den farkları:
 - **Dil algılama ve ayar:** Sorgu dili (Türkçe, Çince, İngilizce) otomatik algılanır; Ayarlar'daki "Türkçe sorgular" seçeneğiyle Türkçe karakter içermeyen sorgular da Türkçe kabul edilir.
 - **Doğrulama ve deneyler:** Türkçe tokenizer testi (`test/tr_sp_tokenizer_test.dart`), Crossmodal-3600 (XM3600) üzerinde Recall@K deneyi (`deney/xm3600_recall.py`) ve Android emülatöründe performans ölçümleri.
 
-Deney sonuçları `docs/deney/` klasöründe (`xm3600_sonuc.md`, `xm3600_sonuc_openclip_tok.md`, `emulator_sonuc.md`), proje raporu `docs/on_rapor.docx` dosyasındadır. Mimari notları için `docs/mimari.md` dosyasına bakılabilir.
+Deney sonuçları `docs/deney/` klasöründedir (`xm3600_sonuc.md`, `xm3600_sonuc_openclip_tok.md`, `emulator_sonuc.md`). Mimari notları için `docs/mimari.md` dosyasına bakılabilir.
 
 ---
 
