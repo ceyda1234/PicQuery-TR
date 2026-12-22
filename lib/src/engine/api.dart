@@ -9,6 +9,7 @@ import 'package:picquery_app/src/engine/models.dart';
 import 'package:picquery_app/src/engine/ort_engine.dart';
 import 'package:picquery_app/src/engine/query_language.dart';
 import 'package:picquery_app/src/engine/translator.dart';
+import 'package:picquery_app/src/utils/perf_log.dart';
 
 export 'models.dart';
 export 'query_language.dart';
@@ -172,14 +173,21 @@ Future<String> translateQueryToEnglish({
   required String query,
   bool assumeTurkish = false,
 }) {
-  switch (detectQueryLanguage(query, assumeTurkish: assumeTurkish)) {
-    case QueryLanguage.chinese:
-      return translateZhToEn(sentence: query);
-    case QueryLanguage.turkish:
-      return translateTrToEn(sentence: query);
-    case QueryLanguage.english:
-      return Future.value(query);
-  }
+  final language = detectQueryLanguage(query, assumeTurkish: assumeTurkish);
+  final perfWatch = Stopwatch()..start();
+  final Future<String> translated = switch (language) {
+    QueryLanguage.chinese => translateZhToEn(sentence: query),
+    QueryLanguage.turkish => translateTrToEn(sentence: query),
+    QueryLanguage.english => Future.value(query),
+  };
+  if (!kPerfLog) return translated;
+  return translated.then((result) {
+    perfLog(
+      'translate lang=${language.name} '
+      'ms=${perfWatch.elapsedMicroseconds / 1000}',
+    );
+    return result;
+  });
 }
 
 /// Search indexed images by natural language text query.
@@ -206,13 +214,22 @@ Future<List<SearchResult>> searchByTextWithFilters({
     'albums=${albumIds.length}, modifiedAfter=$modifiedAfter.',
   );
   final embedding = await OrtEngine.instance.encodeText(query);
+  if (kPerfLog) {
+    perfLog('text_embed ms=${stopwatch.elapsedMicroseconds / 1000}');
+  }
   _log.info('Text embedding completed in ${stopwatch.elapsedMilliseconds}ms.');
-  final results = await _searchByEmbedding(
-    embedding,
-    limit,
-    albumIds,
-    modifiedAfter: modifiedAfter,
-  );
+  final List<SearchResult> results;
+  try {
+    results = await _searchByEmbedding(
+      embedding,
+      limit,
+      albumIds,
+      modifiedAfter: modifiedAfter,
+    );
+  } catch (error) {
+    if (kPerfLog) perfLog('search_error $error');
+    rethrow;
+  }
   _log.info(
     'Text search complete: results=${results.length}, '
     'elapsed=${stopwatch.elapsedMilliseconds}ms.',
@@ -267,12 +284,19 @@ Future<List<SearchResult>> _searchByEmbedding(
   int? modifiedAfter,
 }) async {
   final db = Db.instance;
+  final knnWatch = Stopwatch()..start();
   final knnResults = db.knnSearchWithFilters(
     embedding,
     limit,
     albumIds,
     modifiedAfter: modifiedAfter,
   );
+  if (kPerfLog) {
+    perfLog(
+      'knn ms=${knnWatch.elapsedMicroseconds / 1000} '
+      'hits=${knnResults.length} indexed=${db.getTotalImageCount()}',
+    );
+  }
 
   final results = <SearchResult>[];
   var missingMetadata = 0;

@@ -18,6 +18,7 @@ import 'package:picquery_app/src/engine/image_preprocess.dart';
 import 'package:picquery_app/src/engine/image_format_utils.dart';
 import 'package:picquery_app/src/engine/models.dart';
 import 'package:picquery_app/src/engine/ort_engine.dart';
+import 'package:picquery_app/src/utils/perf_log.dart';
 
 final _log = Logger('engine.indexer');
 
@@ -249,6 +250,7 @@ Future<bool> _indexPendingImages(
   required int totalImages,
 }) async {
   final now = _nowSeconds();
+  final perfWatch = Stopwatch()..start();
 
   final totalPending = pending.length;
   if (totalPending == 0) {
@@ -341,6 +343,13 @@ Future<bool> _indexPendingImages(
         minImageTimeUs = imageTimeUs;
       }
       if (imageTimeUs > maxImageTimeUs) maxImageTimeUs = imageTimeUs;
+      if (kPerfLog) {
+        perfLog(
+          'index_image ms=${imageTimeUs / 1000} '
+          'preprocess_ms=${preprocessed.timings.total.inMicroseconds / 1000} '
+          'encode_ms=${encodeElapsed.inMicroseconds / 1000}',
+        );
+      }
 
       final processed = index + 1;
       final progressBucket = processed * 10 ~/ totalPending;
@@ -445,6 +454,12 @@ Future<bool> _indexPendingImages(
   }
 
   if (!cancelled.value) await flushBatch();
+  if (kPerfLog) {
+    perfLog(
+      'index_total ms=${perfWatch.elapsedMicroseconds / 1000} '
+      'pending=$totalPending completed=$completed errors=$errorsCount',
+    );
+  }
   return !cancelled.value && errorsCount == 0;
 }
 
