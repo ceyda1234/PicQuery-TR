@@ -1,3 +1,17 @@
+# PicQuery-TR: Türkçe İstemle Galeride Fotoğraf Arama
+
+Bu depo, KTÜ Bilgisayar Mühendisliği Bölümü Mobil Programlama dersi dönem projesi için hazırlanmış bir [PicQuery](https://github.com/greyovo/PicQuery) çatalıdır (fork). Amaç, Android galerisindeki fotoğrafların Türkçe doğal dil istemleriyle, internet bağlantısı olmadan ve cihaz üzerinde aranabilmesidir.
+
+PicQuery'den farkları:
+
+- **Türkçe çeviri katmanı:** Helsinki-NLP/opus-mt-tr-en modeli ONNX biçimine dönüştürülüp INT8 ile nicemlenmiştir (`assets/models/mt_tur-eng.fp32.quantized.onnx`, dönüştürme betiği `ci/export_tr_translation_model.py`). Türkçe sorgu, MobileCLIP2-S0 metin kodlayıcısına verilmeden önce İngilizceye çevrilir.
+- **Dil algılama ve ayar:** Sorgu dili (Türkçe, Çince, İngilizce) otomatik algılanır; Ayarlar'daki "Türkçe sorgular" seçeneğiyle Türkçe karakter içermeyen sorgular da Türkçe kabul edilir.
+- **Doğrulama ve deneyler:** Türkçe tokenizer testi (`test/tr_sp_tokenizer_test.dart`), Crossmodal-3600 (XM3600) üzerinde Recall@K deneyi (`deney/xm3600_recall.py`) ve Android emülatöründe performans ölçümleri.
+
+Deney sonuçları `docs/deney/` klasöründe (`xm3600_sonuc.md`, `xm3600_sonuc_openclip_tok.md`, `emulator_sonuc.md`), proje raporu `docs/on_rapor.docx` dosyasındadır. Mimari notları için `docs/mimari.md` dosyasına bakılabilir.
+
+---
+
 # PicQuery
 
 English | [中文](README_zh.md)
